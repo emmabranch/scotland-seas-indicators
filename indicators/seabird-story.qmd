@@ -73,7 +73,7 @@ Scotland holds some of the most important seabird colonies in the North Atlantic
 #| fig-height: 7.5
 cols <- spa |> distinct(spa, lon, lat)
 base_map(scot$x, scot$y, "Seabird SPAs with 2023 counts") +
-  geom_point(data = cols, aes(lon, lat), shape = 21, size = 3.2, fill = "#5f6b1e", colour = "#111111", stroke = 0.8)
+  geom_point(data = cols, aes(lon, lat), shape = 21, size = 3.2, fill = "#546700", colour = "#111111", stroke = 0.8)
 ```
 :::
 
@@ -85,7 +85,7 @@ In the summer of 2021, highly pathogenic avian influenza (H5N1) was first record
 #| fig-height: 7.5
 sk <- spa |> filter(species == "Great Skua")
 base_map(north$x, north$y, "Great Skua SPAs, sized by pre-outbreak count") +
-  geom_point(data = sk, aes(lon, lat, size = baseline), shape = 21, fill = "#a7b544",
+  geom_point(data = sk, aes(lon, lat, size = baseline), shape = 21, fill = "#B0E020",
              colour = "#111111", stroke = 0.8, alpha = 0.95) +
   scale_size_area(max_size = 14, name = "Territories (baseline)")
 ```
@@ -148,7 +148,7 @@ tibble(baseline = factor(c("Counted baseline\n(2014 to 2021)", "Projected to 202
                          levels = c("Counted baseline\n(2014 to 2021)", "Projected to 2021\n(pre-outbreak trend)")),
        pct = c(gtot$pct_observed_baseline, gtot$pct_trend_adjusted)) |>
   ggplot(aes(baseline, pct)) +
-  geom_col(fill = c("#5f6b1e", "#111111"), colour = "#111111", width = 0.55) +
+  geom_col(fill = c("#546700", "#111111"), colour = "#111111", width = 0.55) +
   geom_text(aes(label = pc(pct)), vjust = -0.8, colour = "white", fontface = "bold", size = 7) +
   geom_hline(yintercept = 0, colour = "#111111") +
   scale_y_continuous(labels = \(x) paste0(x, "%"), limits = c(-35, 0)) +

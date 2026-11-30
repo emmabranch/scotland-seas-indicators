@@ -5,24 +5,44 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Seaweed olive ---------- */
+/* ---------- Project colours: Seaweed olive, Classic style ---------- */
 :root {
-  --eb-accent: #5f6b1e;
-  --eb-accent-2: #a7b544;
-  --eb-accent-light: #dbe58a;
-  --eb-hero-glow: rgba(167, 181, 68, 0.22);
-  --eb-hero-shade: 17, 18, 12;
+  --eb-accent: #546700;
+  --eb-accent-2: #FF8A3D;
+  --eb-accent-light: #B0E020;
+  --eb-pop: #FF8A3D;
+  --eb-hero-glow: rgba(0, 0, 0, 0);
+  /* Classic style with a pop button: ink hero, lime accent words, puffin orange button with ink text, orange stripe */
+  --eb-hero-shade: 17, 17, 17;
+  --eb-hero-ink: #ffffff;
+  --eb-hero-accent: var(--eb-accent-light);
+  --eb-hero-btn: var(--eb-pop);
+  --eb-hero-btn-ink: #111111;
+  --eb-stripe: var(--eb-pop);
   --seas-ink: #111111;
   --seas-muted: #5A544A;
 }
+
+/* Hero: solid ink behind the text, then a short fade so the sea temperature
+   stripes on the right keep their true olive and lime */
+.hero-full::before {
+  background: linear-gradient(100deg, rgba(17, 17, 17, 1) 0%, rgba(17, 17, 17, 1) 55%, rgba(17, 17, 17, 0.55) 67%, rgba(17, 17, 17, 0) 80%);
+}
+@media (max-width: 700px) {
+  .hero-full::before { background: rgba(17, 17, 17, 0.9); }
+}
+.hero-full .hero-bg rect { stroke: #111111; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+/* The puffin orange pop colour on the puffin badge's shadow */
+.hero-motif { box-shadow: 5px 5px 0 var(--eb-pop); }
+@media (max-width: 700px) { .hero-motif { box-shadow: 3px 3px 0 var(--eb-pop); } }
 
 /* The home page uses the shared hero, so its title block is not needed */
 body:has(.hero-full) #title-block-header { display: none; }
 
 /* Stat boxes: olive shades, tomato for the "clear concern" count */
-.stat-box:nth-child(1) { border-top-color: #5f6b1e; }
+.stat-box:nth-child(1) { border-top-color: #546700; }
 .stat-box:nth-child(2) { border-top-color: #FF5A36; }
-.stat-box:nth-child(3) { border-top-color: #a7b544; }
+.stat-box:nth-child(3) { border-top-color: #B0E020; }
 .stat-row.lift { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .stat-row.lift .stat-box:last-child { grid-column: 1 / -1; } }
 
@@ -110,7 +130,7 @@ body:has(.hero-full) #title-block-header { display: none; }
   .whatif-no { color: #B34700; margin-left: .3rem; }
   .whatif-bar { position: relative; height: 22px; margin: 1.3rem 0 .2rem; border-radius: 0;
                 background: #F3EEE3; border: 2px solid #111111; overflow: visible; }
-  .whatif-fill { height: 100%; border-radius: 0; background: #5f6b1e;
+  .whatif-fill { height: 100%; border-radius: 0; background: #546700;
                  transition: width .5s ease; }
   .whatif-line { position: absolute; top: -6px; bottom: -6px; border-left: 3px dashed #D55E00;
     span { position: absolute; top: 1.85rem; left: -1.05rem; font-size: .75rem; color: #B34700; font-weight: 700; } }
@@ -125,7 +145,7 @@ body:has(.hero-full) #title-block-header { display: none; }
 .fw-network { margin: 1rem 0 2rem; }
 .fw-info {
   margin-top: .5rem; padding: .9rem 1.1rem; border-radius: 0; background: #fff;
-  border: 2px solid #111111; border-left: 10px solid #5f6b1e; box-shadow: 4px 4px 0 #111111;
+  border: 2px solid #111111; border-left: 10px solid #546700; box-shadow: 4px 4px 0 #111111;
   font-size: .92rem; color: #2b2721; min-height: 3.2rem;
   p { margin: .35rem 0 0; }
   .fw-row { margin-top: .3rem; display: flex; gap: .45rem; align-items: baseline; }

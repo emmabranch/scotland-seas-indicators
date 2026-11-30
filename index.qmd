@@ -21,7 +21,7 @@ temp <- readr::read_csv(here::here("data", "processed", "sea_temp_annual.csv"),
                         show_col_types = FALSE)
 st   <- temp[temp$site == "Stonehaven", ]
 st   <- st[order(st$year), ]
-stripe_col <- scales::col_numeric(c("#1d1f14", "#5f6b1e", "#a7b544", "#dbe58a"),
+stripe_col <- scales::col_numeric(c("#1d2a00", "#546700", "#B0E020"),
                                   domain = range(st$anom))(st$anom)
 rects <- sprintf('<rect x="%d" y="0" width="1.02" height="1" fill="%s"></rect>',
                  seq_along(stripe_col) - 1, stripe_col)

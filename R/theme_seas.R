@@ -11,8 +11,8 @@ eb_use("scotland-seas-indicators")      # fonts and the seaweed olive accent
 # because they carry meaning on the report card; everything else uses the shared kit.
 seas_cols <- c(
   deep    = "#111111",            # ink: reference lines and labels
-  accent  = "#5f6b1e",            # seaweed olive
-  accent2 = "#a7b544",
+  accent  = "#546700",            # seaweed olive
+  accent2 = "#B0E020",
   accent3 = "#dbe58a",
   grey    = "#C9C1B3",            # context
   cobalt  = "#2340FF",
