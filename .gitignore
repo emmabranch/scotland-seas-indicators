@@ -26,3 +26,4 @@ data/restricted/
 
 **/*.quarto_ipynb
 _test.tgz
+/site_libs/
