@@ -15,10 +15,10 @@ seas_cols <- c(
   accent2 = "#B0E020",
   accent3 = "#dbe58a",
   grey    = "#C9C1B3",            # context
-  cobalt  = "#2340FF",
-  cobalt_light = "#8A9BEA",
-  down    = "#A3241A",            # decline / warmer (diverging ends)
-  up      = "#1F33B5",            # increase / cooler
+  cobalt  = "#546700",            # (name kept for older code) now the project olive
+  cobalt_light = "#B0E020",       # (name kept for older code) now the project lime
+  down    = "#B34700",            # decline / warmer: a deeper shade of the project orange
+  up      = "#546700",            # increase / cooler: the project olive
   # Okabe-Ito, for status only
   orange  = "#E69F00",
   sky     = "#56B4E9",
@@ -29,8 +29,15 @@ seas_cols <- c(
   purple  = "#CC79A7"
 )
 
-# Categorical palette for series: the shared kit fills
-seas_qual <- eb_cat_fill
+# Categorical palette for series, from the project colours (olive, lime, orange)
+# plus ink and warm grey, so every chart matches the site
+seas_qual <- c("#546700", "#FF8A3D", "#B0E020", "#111111", "#B34700", "#9A9284", "#dbe58a")
+
+# Two-series lines: olive and orange read clearly on paper
+seas_line <- c("#546700", "#FF8A3D", "#111111")
+
+# Diverging ramp (cool to warm, or increase to decline) with a paper midpoint
+seas_div <- c("#546700", "#dbe58a", "#F3EEE3", "#FFC9A3", "#B34700")
 
 # Seas maps: the shared grey basemap
 seas_basemap <- "Esri.WorldGrayCanvas"

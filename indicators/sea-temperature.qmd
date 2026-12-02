@@ -21,6 +21,34 @@ if (have_data) {
   annual$site  <- factor(annual$site,  site_order)
   monthly$site <- factor(monthly$site, site_order)
   tr <- \(s, col) trends[[col]][trends$site == s]
+
+  # Newey-West (HAC) standard errors for the same linear trend, so that
+  # correlation between neighbouring years is allowed for. Bartlett kernel,
+  # lag 2 (the usual rule of thumb, floor(4 * (n / 100)^(2/9)), for about 20 years).
+  # Written out by hand so no extra package is needed.
+  nw_trend <- function(x, y, lag = 2) {
+    X <- cbind(1, x)
+    fit <- lm.fit(X, y)
+    e <- fit$residuals
+    bread <- solve(crossprod(X))
+    meat <- crossprod(X * e)
+    for (l in seq_len(lag)) {
+      w <- 1 - l / (lag + 1)
+      G <- crossprod(X[(l + 1):length(e), , drop = FALSE] * e[(l + 1):length(e)],
+                     X[1:(length(e) - l), , drop = FALSE] * e[1:(length(e) - l)])
+      meat <- meat + w * (G + t(G))
+    }
+    se <- sqrt((bread %*% meat %*% bread)[2, 2])
+    c(slope = unname(fit$coefficients[2]) * 10, se = se * 10)   # per decade
+  }
+  nw <- annual |>
+    group_by(site) |>
+    summarise(fit = list(nw_trend(year, anom)), .groups = "drop") |>
+    mutate(nw_lo = purrr::map_dbl(fit, ~ .x[["slope"]] - 1.96 * .x[["se"]]),
+           nw_hi = purrr::map_dbl(fit, ~ .x[["slope"]] + 1.96 * .x[["se"]])) |>
+    mutate(site = as.character(site)) |>
+    select(site, nw_lo, nw_hi)
+  trends <- left_join(trends, nw, by = "site")
 }
 f2 <- \(x) formatC(x, format = "f", digits = 2, flag = "+")
 ```
@@ -51,13 +79,13 @@ Temperature shapes almost everything else in a marine ecosystem: plankton timing
 
 ```{r}
 #| fig-height: 2.6
-#| fig-alt: "Warming stripes for Stonehaven and Loch Ewe: one coloured stripe per year from blue (cooler than average) to red (warmer than average)."
+#| fig-alt: "Warming stripes for Stonehaven and Loch Ewe: one coloured stripe per year from olive (cooler than average) to orange (warmer than average)."
 if (have_data) {
   lim <- max(abs(annual$anom))
   ggplot(annual, aes(year, 1, fill = anom)) +
     geom_tile(width = 1, height = 1) +
     facet_wrap(~site, ncol = 1, strip.position = "left") +
-    scale_fill_eb_div(reverse = TRUE, limits = c(-lim, lim),
+    scale_fill_gradientn(colours = seas_div, limits = c(-lim, lim),
                          name = "Anomaly (°C)", labels = \(x) f2(x)) +
     scale_x_continuous(expand = c(0, 0), breaks = seq(1995, 2020, 5)) +
     labs(title = "Warming stripes", x = NULL, y = NULL) +
@@ -105,11 +133,12 @@ if (have_data) {
       Years = paste0(first_year, " to ", last_year, " (", n_years, " years)"),
       `Trend (°C per decade)` = f2(slope_decade),
       `95% CI` = paste0(f2(lo_decade), " to ", f2(hi_decade)),
+      `95% CI (Newey-West)` = paste0(f2(nw_lo), " to ", f2(nw_hi)),
       `p` = signif(p_value, 2),
       `Residual lag-1 autocorrelation` = round(resid_lag1, 2)
     ) |>
     gt::gt() |>
-    gt::tab_footnote("Ordinary least squares on annual mean anomalies. Positive residual autocorrelation means the true uncertainty is somewhat wider than the interval shown.")
+    gt::tab_footnote("Ordinary least squares on annual mean anomalies. The Newey-West interval allows for correlation between neighbouring years (lag 2), as a check on the ordinary interval; p is from the ordinary model.")
 }
 ```
 
@@ -124,9 +153,18 @@ if (have_data) {
 }
 ```
 
+```{r}
+#| results: asis
+if (have_data) {
+  nw_any <- any(trends$nw_lo > 0 | trends$nw_hi < 0)
+  cat(if (nw_any) "With Newey-West standard errors, which allow for correlation between neighbouring years, at least one trend becomes statistically significant; see the table." else
+        "With Newey-West standard errors, which allow for correlation between neighbouring years, both intervals still include zero, so the conclusion does not depend on that assumption. The residual autocorrelation at both sites is close to zero.", "\n")
+}
+```
+
 Over roughly two decades, year-to-year variability is large compared with the long-term trend, so a single unusually warm or cold year can move the fitted line. That is why I report the confidence interval and not just the slope.
 
-### Why no clear trend?
+### Why no statistically significant trend?
 
 This does not mean Scottish seas are not warming. It is a question of time window:
 
@@ -146,7 +184,7 @@ if (have_data) {
   ggplot(monthly, aes(month, temp, colour = site)) +
     geom_jitter(width = 0.15, alpha = 0.25, size = 1) +
     geom_line(data = clim, aes(y = clim), linewidth = 1.1) +
-    scale_colour_manual(values = c(Stonehaven = eb_cat_line[1], `Loch Ewe` = eb_cat_line[2]),
+    scale_colour_manual(values = c(Stonehaven = seas_line[1], `Loch Ewe` = seas_line[2]),
                         name = NULL) +
     scale_x_continuous(breaks = 1:12, labels = month.abb) +
     scale_y_continuous(labels = \(x) paste0(x, "°C")) +

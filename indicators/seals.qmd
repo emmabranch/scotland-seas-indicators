@@ -93,7 +93,7 @@ if (have_data) {
     ggplot(aes(mid, count, colour = species)) +
     geom_line(linewidth = 1.1) +
     geom_point(size = 2.4) +
-    scale_colour_manual(values = c(`Harbour seal` = eb_cat_line[1], `Grey seal` = eb_cat_line[2]),
+    scale_colour_manual(values = c(`Harbour seal` = seas_line[1], `Grey seal` = seas_line[2]),
                         name = NULL) +
     scale_y_continuous(labels = scales::label_comma(), limits = c(0, NA)) +
     labs(title = "Scotland-wide August counts of both species are at their lowest",
@@ -120,7 +120,7 @@ if (have_data && file.exists(p("seals_map.gpkg"))) {
               by = "smu_no")
   # Every unit declined, so use a compact sequential scale of 10-point bands
   lo  <- min(-50, floor(min(sma$pct_vs_prev, na.rm = TRUE) / 10) * 10)
-  pal <- colorBin(c("#6E1810", "#A3241A", "#E08A6E", "#F2C2AE", "#F7E6DC"),
+  pal <- colorBin(c("#7A2E00", "#B34700", "#FF8A3D", "#FFC9A3", "#FBE9DC"),
                   domain = c(lo, 0), bins = seq(lo, 0, 10), reverse = FALSE)
   bb  <- sf::st_bbox(sma)
   m <- leaflet(sma, options = leafletOptions(zoomSnap = 0.25)) |>

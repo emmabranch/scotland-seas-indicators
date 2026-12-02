@@ -80,7 +80,7 @@ Scotland holds internationally important seabird populations, many protected by 
 
 The epidemiological questions behind each chart:
 
-1. **Is the change real or noise?** The forest plot shows each colony's change with a confidence interval.
+1. **Is the change larger than counting variability alone would explain?** The forest plot shows each colony's change with a 95% confidence interval.
 2. **What would have happened anyway?** For Gannet, the report projects each colony's pre-outbreak trend forward to 2021. Comparing against that projection is like adjusting for a secular trend.
 3. **Who was counted?** Coverage (the share of the population surveyed) works like a response rate, and it varies a lot between species.
 
@@ -136,7 +136,7 @@ if (have_data) {
     labs(title = "Every surveyed Great Skua colony fell by at least 40%",
          subtitle = "Change in breeding count at each Scottish SPA, baseline to 2023, with 95% CI.\nDashed line: all SPAs combined. * Low-confidence or preliminary 2023 count.",
          x = NULL, y = NULL,
-         caption = paste0("Source: RSPB Research Report 76, Tables 6 and 9. CIs: my calculation (Poisson, counting noise only).\n",
+         caption = paste0("Source: RSPB Research Report 76, Tables 6 and 9. CIs: my calculation (Poisson, counting variability only).\n",
                           "Independent analysis by Emma Branch.")) +
     theme_seas() +
     theme(strip.text.y = element_text(angle = 0, face = "bold", hjust = 0),
@@ -144,7 +144,7 @@ if (have_data) {
 }
 ```
 
-The confidence intervals are narrow because these are large counts. That makes them a **minimum** estimate of uncertainty: they reflect counting noise only, not observer error, survey timing, or differences between baseline years. Even so, the Great Skua declines are far too large and too consistent to be explained by noise.
+The confidence intervals are narrow because these are large counts. That makes them a **minimum** estimate of uncertainty: they reflect counting variability only, not observer error, survey timing, or differences between baseline years. Even so, the Great Skua declines are much larger than counting variability alone would produce, and consistent across colonies.
 
 ### Gannet: how much depends on the baseline?
 
@@ -192,7 +192,7 @@ if (have_data) {
   library(leaflet)
   m_d <- spa |> filter(!is.na(lon), species %in% c("Great Skua", "Northern Gannet"))
   bins <- c(-100, -60, -40, -20, 0, 100)
-  pal  <- colorBin(c("#6E1810", "#A3241A", "#E08A6E", "#F2C2AE", "#8A9BEA"), domain = bins, bins = bins)
+  pal  <- colorBin(c("#7A2E00", "#B34700", "#FF8A3D", "#FFC9A3", "#546700"), domain = bins, bins = bins)
   m <- leaflet(options = leafletOptions(zoomSnap = 0.25)) |>
     addProviderTiles(seas_basemap, options = providerTileOptions(maxNativeZoom = 10)) |>
     fitBounds(min(m_d$lon) - 0.5, min(m_d$lat) - 0.3, max(m_d$lon) + 0.5, max(m_d$lat) + 0.3)
@@ -279,7 +279,7 @@ if (have_data) {
   notes <- spa |> filter(!is.na(note)) |> distinct(species, spa, note)
   cat("**Notes on starred rows (from the report):**\n\n")
   cat(paste0("- ", notes$spa, " (", notes$species, "): ", notes$note, ".", collapse = "\n"), "\n\n")
-  cat("95% CI reflects counting noise only. % counted: share of the SPA population surveyed in 2023 (blank where not reported). Units: AON/AOS/AOT = apparently occupied nests/sites/territories; IND = individual birds.\n")
+  cat("95% CI reflects counting variability only. % counted: share of the SPA population surveyed in 2023 (blank where not reported). Units: AON/AOS/AOT = apparently occupied nests/sites/territories; IND = individual birds.\n")
 }
 ```
 

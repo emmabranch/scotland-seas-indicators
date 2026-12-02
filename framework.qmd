@@ -22,12 +22,12 @@ ojs_define(
 ```{ojs}
 //| echo: false
 famColour = new Map([
-  ["Scottish Biodiversity Strategy", "#0072B2"],
-  ["Scottish law", "#009E73"],
-  ["Habitats Regulations", "#56B4E9"],
-  ["OSPAR", "#E69F00"],
-  ["UK Marine Strategy", "#CC79A7"],
-  ["Global Biodiversity Framework", "#D55E00"]
+  ["Scottish Biodiversity Strategy", "#546700"],
+  ["Scottish law", "#111111"],
+  ["Habitats Regulations", "#B0E020"],
+  ["OSPAR", "#FF8A3D"],
+  ["UK Marine Strategy", "#9A9284"],
+  ["Global Biodiversity Framework", "#B34700"]
 ])
 
 frameworkNetwork = {

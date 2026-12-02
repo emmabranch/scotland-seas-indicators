@@ -93,7 +93,7 @@ if (have_data) {
     geom_tile(aes(fill = kind), colour = "white", linewidth = 1.5, alpha = 0.85) +
     geom_text(aes(label = n_stocks), size = 5, fontface = "bold") +
     scale_fill_manual(values = c(Improved = seas_cols[["cobalt_light"]], `No change` = "#DCD4C4",
-                                 Worsened = "#E08A6E"), name = NULL) +
+                                 Worsened = "#FF8A3D"), name = NULL) +
     labs(title = "Status in 2021 (rows) against status in 2026 (columns)",
          x = "2026", y = "2021",
          caption = "Counts of stocks, from my reconstruction of the river-level tables (validated against official totals).") +
