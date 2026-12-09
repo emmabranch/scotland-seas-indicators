@@ -305,7 +305,7 @@
     "href": "index.html",
     "title": "State of Scotland’s Seas. Seabirds, seals, salmon, sea temperature, and protected areas.",
     "section": "",
-    "text": "Independent portfolio project · R · Quarto · open data\n\n\nAn independent, reproducible indicator report card built from open data. Five indicators, one featured deep dive on seabirds after avian influenza, and a framework map linking each indicator to the targets and conventions it reports against.\nSee the report card Seabirds deep dive Code on GitHub\n\nBackground: one stripe per year of sea temperature at Stonehaven, 1997 to 2019, brighter in warmer years.\n5 indicators, each with a status, trend, and confidence\n\n\n3 of 5 show a clear concern\n\n\n1 of 5 generally positive"
+    "text": "Portfolio project · R · Quarto · open data\n\n\nAn independent, reproducible indicator report card built from open data. Five indicators, one featured deep dive on seabirds after avian influenza, and a framework map linking each indicator to the targets and conventions it reports against.\nSee the report card Seabirds deep dive Code on GitHub\n\nBackground: one stripe per year of sea temperature at Stonehaven, 1997 to 2019, brighter in warmer years.\n5 indicators, each with a status, trend, and confidence\n\n\n3 of 5 show a clear concern\n\n\n1 of 5 generally positive"
   },
   {
     "objectID": "index.html#at-a-glance",
