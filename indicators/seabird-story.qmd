@@ -69,6 +69,7 @@ Scotland holds some of the most important seabird colonies in the North Atlantic
 
 :::{#cr-colonies}
 ```{r}
+#| fig-alt: "Map of Scotland marking the seabird Special Protection Areas whose 2023 counts are used in this story."
 #| fig-width: 7
 #| fig-height: 7.5
 cols <- spa |> distinct(spa, lon, lat)
@@ -81,6 +82,7 @@ In the summer of 2021, highly pathogenic avian influenza (H5N1) was first record
 
 :::{#cr-skua-where}
 ```{r}
+#| fig-alt: "Map of the Special Protection Areas with Great Skua counts, with circles sized by the pre-outbreak count."
 #| fig-width: 7
 #| fig-height: 7.5
 sk <- spa |> filter(species == "Great Skua")
@@ -95,6 +97,7 @@ By the 2023 breeding season, every surveyed Great Skua colony had fewer territor
 
 :::{#cr-skua-change}
 ```{r}
+#| fig-alt: "Map of Great Skua colonies, circles sized by the pre-outbreak count and coloured by the percentage change to 2023."
 #| fig-width: 7
 #| fig-height: 7.5
 base_map(north$x, north$y, paste0("Great Skua: ", pc(t_of("Great Skua", "pct")), " across nine SPAs")) +
@@ -108,6 +111,7 @@ Shetland holds the largest colonies. Zooming in, the falls range from 40% at Ron
 
 :::{#cr-shetland}
 ```{r}
+#| fig-alt: "Close-up map of Shetland's Great Skua colonies, coloured by the percentage change to 2023 and labelled with each change."
 #| fig-width: 7
 #| fig-height: 7.5
 sk_sh <- sk |> filter(between(lon, shet$x[1], shet$x[2]), between(lat, shet$y[1], shet$y[2]))
@@ -125,6 +129,7 @@ In 2022 the virus hit **Northern Gannets**. RSPB reported at least 11,000 Gannet
 
 :::{#cr-gannet}
 ```{r}
+#| fig-alt: "Map of Northern Gannet colonies, circles sized by the pre-outbreak count and coloured by the percentage change to 2023, labelled with each change."
 #| fig-width: 7
 #| fig-height: 7.5
 gn <- spa |> filter(species == "Northern Gannet")
@@ -142,6 +147,7 @@ Gannet colonies had been growing before the outbreak, so a simple before-and-aft
 
 :::{#cr-baseline}
 ```{r}
+#| fig-alt: "Bar chart of the percentage change in Northern Gannet counts to 2023, measured against the counted 2014 to 2021 baseline and against a baseline projected to 2021 from the pre-outbreak trend."
 #| fig-width: 7
 #| fig-height: 7.5
 tibble(baseline = factor(c("Counted baseline\n(2014 to 2021)", "Projected to 2021\n(pre-outbreak trend)"),
@@ -161,6 +167,7 @@ Not every species fell everywhere. **Guillemot** counts rose at some SPAs and fe
 
 :::{#cr-guillemot}
 ```{r}
+#| fig-alt: "Map of Common Guillemot colonies, circles sized by the pre-outbreak count and coloured by the percentage change to 2023."
 #| fig-width: 7
 #| fig-height: 7.5
 gu <- spa |> filter(species == "Common Guillemot")

@@ -1,5 +1,6 @@
 ---
-pagetitle: "Report card"
+pagetitle: "State of Scotland's Seas"
+title-prefix: ""  # stops Quarto adding the site name to the end of the page title
 page-layout: full
 toc: false
 title-block-banner: false
