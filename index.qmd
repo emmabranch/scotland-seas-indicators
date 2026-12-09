@@ -45,7 +45,7 @@ cat(stripes_html)
 
 :::: {.hero-inner}
 
-[Independent portfolio project · R · Quarto · open data]{.eyebrow}
+[Portfolio project · R · Quarto · open data]{.eyebrow}
 
 # State of Scotland's Seas. [Seabirds, seals, salmon, sea temperature, and protected areas.]{.accent}
 
