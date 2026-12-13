@@ -27,3 +27,9 @@ data/restricted/
 **/*.quarto_ipynb
 _test.tgz
 /site_libs/
+
+# Shared site footer (included by _quarto.yml), not a build output
+!footer.html
+
+# Local copy of the monthly build check output
+_check/

@@ -1,5 +1,7 @@
 # State of Scotland's Seas: an independent indicator report card
 
+[![Monthly build check](https://github.com/emmabranch/scotland-seas-indicators/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/scotland-seas-indicators/actions/workflows/monthly-check.yml)
+
 A reproducible Quarto website that summarises five indicators of the state of Scotland's seas, built from open and published data. Each indicator page reports what it measures, why it matters, status, trend, confidence, limitations, and sources. A framework map links every indicator to the Scottish Biodiversity Strategy, the Natural Environment (Scotland) Act 2026, the Habitats Regulations, OSPAR, the UK Marine Strategy, and the Kunming-Montreal Global Biodiversity Framework.
 
 **Live site:** [emmabranch.github.io/scotland-seas-indicators](https://emmabranch.github.io/scotland-seas-indicators/) | **Code:** this repository | **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
