@@ -1,8 +1,8 @@
 # Raw data sources for this project, one URL per line. The monthly check
 # confirms each one still responds, so a moved or retired source is caught
 # before anyone tries to rebuild the data. Lines starting with # are ignored.
-https://data.marine.gov.scot/dataset/scottish-coastal-observatory-loch-ewe-site
-https://data.marine.gov.scot/dataset/scottish-coastal-observatory-stonehaven-site
+# data.marine.gov.scot (Scottish Coastal Observatory, Loch Ewe and Stonehaven)
+# refuses requests from GitHub's servers, so it is not checked here.
 https://www.data.gov.uk/dataset/special-areas-of-conservation-scotland
 https://www.data.gov.uk/dataset/area-management-seal-licensing-seal-management-areas
 https://www.gov.scot/publications/salmon-fishing-final-river-gradings/
